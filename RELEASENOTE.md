@@ -1,0 +1,2 @@
+- **PLaMo pages translate segments in parallel too**
+  PLaMo 3 Translate now uses the same batched generation path as Hy-MT2: up to eight page segments are prefilled in one batch and decoded together, each with its own sampler state, while tokens still stream in segment order. On the test phone a 15-line PLaMo 0.8B page dropped from 3.5–3.7 s to 2.4–2.5 s (decode 2.08 s → 1.25 s); Hy-MT2 behavior is unchanged. PLaMo segments now share the same 512-token per-sequence context as Hy-MT2.
